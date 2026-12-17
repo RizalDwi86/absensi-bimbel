@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absensi Tutor Bimbel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #signature-pad {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen py-6 px-4">
+
+  <!-- LAYAR LOGIN TUTOR -->
+  <div id="loginSection" class="max-w-sm mx-auto mt-16 bg-white rounded-2xl shadow-md overflow-hidden">
+    <div class="bg-blue-600 text-white p-5">
+      <h1 class="text-xl font-bold">Login Tutor Bimbel</h1>
+      <p class="text-sm text-blue-100 mt-1">Masuk dengan akun yang diberikan admin</p>
+    </div>
+    <form id="loginForm" class="p-5 space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+        <input type="text" id="loginUser" required placeholder="Masukkan username"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+        <input type="password" id="loginPass" required placeholder="Masukkan password"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+      <button type="submit" id="btnLoginSubmit"
+        class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400">
+        Masuk
+      </button>
+      <div id="loginNotif" class="hidden p-3 rounded-lg text-sm text-center font-medium bg-red-100 text-red-700"></div>
+    </form>
+  </div>
+
+  <!-- FORM ABSENSI (MUNCUL SETELAH LOGIN) -->
+  <div id="absenSection" class="hidden max-w-md mx-auto bg-white rounded-2xl shadow-md overflow-hidden">
+    <div class="bg-blue-600 text-white p-5 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-bold">Absensi Tutor Bimbel</h1>
+        <p class="text-xs text-blue-100 mt-0.5">Login sebagai: <span id="displayTutor" class="font-semibold"></span></p>
+      </div>
+      <button type="button" id="btnLogout" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg">
+        Keluar
+      </button>
+    </div>
+
+    <form id="absenForm" class="p-5 space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Tutor</label>
+        <input type="text" id="namaTutor" readonly
+          class="w-full px-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-slate-600 cursor-not-allowed">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
+        <input type="text" id="namaSiswa" required placeholder="Masukkan nama siswa"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mata Pelajaran</label>
+        <input type="text" id="mapel" required placeholder="Contoh: Matematika, Bahasa Inggris"
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Materi yang Diajarkan</label>
+        <textarea id="materi" rows="2" required placeholder="Ringkasan materi hari ini..."
+          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Foto Bukti Mengajar</label>
+        <input type="file" id="fotoInput" accept="image/*" capture="environment" required
+          class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+        <img id="fotoPreview" class="hidden mt-3 w-full max-h-48 object-cover rounded-lg border border-slate-200" alt="Preview Foto">
+        <p id="fotoStatus" class="text-xs text-slate-500 mt-1"></p>
+      </div>
+
+      <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-700">Lokasi GPS Saat Ini</span>
+          <button type="button" id="btnLokasi"
+            class="text-xs bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-200">
+            Ambil Lokasi
+          </button>
+        </div>
+        <p id="lokasiStatus" class="text-xs text-slate-500 mt-2">Belum ada lokasi. Klik tombol di atas.</p>
+        <input type="hidden" id="latitude">
+        <input type="hidden" id="longitude">
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label class="block text-sm font-medium text-slate-700">Tanda Tangan</label>
+          <button type="button" id="btnClearTtd" class="text-xs text-red-600 font-medium hover:underline">
+            Hapus Ulang
+          </button>
+        </div>
+        <div class="border-2 border-dashed border-slate-300 rounded-lg bg-white overflow-hidden">
+          <canvas id="signature-pad" class="w-full h-40 block"></canvas>
+        </div>
+      </div>
+
+      <button type="submit" id="btnSubmit"
+        class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400 disabled:cursor-not-allowed">
+        Kirim Absensi
+      </button>
+
+      <div id="notifBox" class="hidden p-3 rounded-lg text-sm text-center font-medium"></div>
+    </form>
+  </div>
+
+  <script>
+    // =======================================================
+    // GANTI DENGAN URL APLIKASI WEB (/exec) ANDA DARI STEP 2
+    // =======================================================
+    const SCRIPT_URL = "GANTI_DENGAN_URL_APPS_SCRIPT_ANDA";
+
+    const loginSection = document.getElementById("loginSection");
+    const absenSection = document.getElementById("absenSection");
+    const canvas = document.getElementById("signature-pad");
+    const ctx = canvas.getContext("2d");
+    let isDrawing = false;
+    let hasSigned = false;
+    let compressedFotoBase64 = "";
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#0f172a";
+    }
+
+    // --- LOGIKA LOGIN ---
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnLoginSubmit");
+      const notif = document.getElementById("loginNotif");
+
+      btn.disabled = true;
+      btn.textContent = "Memeriksa...";
+      notif.classList.add("hidden");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "login",
+            username: document.getElementById("loginUser").value.trim(),
+            password: document.getElementById("loginPass").value.trim()
+          })
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          document.getElementById("namaTutor").value = result.namaLengkap;
+          document.getElementById("displayTutor").textContent = result.namaLengkap;
+          loginSection.classList.add("hidden");
+          absenSection.classList.remove("hidden");
+          setTimeout(resizeCanvas, 100); // Atur ukuran kanvas setelah halaman tampil
+        } else {
+          notif.textContent = result.message || "Username atau password salah.";
+          notif.classList.remove("hidden");
+        }
+      } catch (err) {
+        notif.textContent = "Gagal terhubung ke server: " + err.message;
+        notif.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Masuk";
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      document.getElementById("loginForm").reset();
+      document.getElementById("absenForm").reset();
+      absenSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    });
+
+    // --- KANVAS TANDA TANGAN ---
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+    function startDraw(e) {
+      isDrawing = true;
+      hasSigned = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      e.preventDefault();
+    }
+    function draw(e) {
+      if (!isDrawing) return;
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      e.preventDefault();
+    }
+    function stopDraw() { isDrawing = false; }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", draw);
+    canvas.addEventListener("mouseup", stopDraw);
+    canvas.addEventListener("mouseleave", stopDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", draw, { passive: false });
+    canvas.addEventListener("touchend", stopDraw);
+
+    document.getElementById("btnClearTtd").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+    });
+
+    // --- KOMPRESI FOTO ---
+    document.getElementById("fotoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById("fotoStatus");
+      statusEl.textContent = "Memproses & mengompres foto...";
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxWidth = 800;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = width;
+          tempCanvas.height = height;
+          tempCanvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          compressedFotoBase64 = tempCanvas.toDataURL("image/jpeg", 0.7);
+          const preview = document.getElementById("fotoPreview");
+          preview.src = compressedFotoBase64;
+          preview.classList.remove("hidden");
+          statusEl.textContent = "Foto siap diunggah.";
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // --- LOKASI GPS ---
+    document.getElementById("btnLokasi").addEventListener("click", () => {
+      const statusEl = document.getElementById("lokasiStatus");
+      if (!navigator.geolocation) {
+        statusEl.textContent = "Browser tidak mendukung GPS.";
+        return;
+      }
+      statusEl.textContent = "Mencari titik koordinat GPS akurat...";
+      statusEl.className = "text-xs text-blue-600 mt-2";
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById("latitude").value = pos.coords.latitude;
+          document.getElementById("longitude").value = pos.coords.longitude;
+          statusEl.textContent = `Lokasi terkunci: ${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`;
+          statusEl.className = "text-xs text-green-700 font-medium mt-2";
+        },
+        () => {
+          statusEl.textContent = "Gagal mengambil lokasi. Pastikan izin GPS aktif di HP.";
+          statusEl.className = "text-xs text-red-600 mt-2";
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+      );
+    });
+
+    // --- KIRIM ABSENSI ---
+    document.getElementById("absenForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const notifBox = document.getElementById("notifBox");
+      const btnSubmit = document.getElementById("btnSubmit");
+      const lat = document.getElementById("latitude").value;
+      const lng = document.getElementById("longitude").value;
+
+      if (!lat || !lng) return alert("Mohon klik tombol 'Ambil Lokasi' terlebih dahulu.");
+      if (!hasSigned) return alert("Mohon isi tanda tangan terlebih dahulu.");
+      if (!compressedFotoBase64) return alert("Mohon ambil foto bukti mengajar terlebih dahulu.");
+
+      const payload = {
+        action: "absen",
+        namaTutor: document.getElementById("namaTutor").value.trim(),
+        namaSiswa: document.getElementById("namaSiswa").value.trim(),
+        mapel: document.getElementById("mapel").value.trim(),
+        materi: document.getElementById("materi").value.trim(),
+        latitude: lat,
+        longitude: lng,
+        ttdBase64: canvas.toDataURL("image/png"),
+        fotoBase64: compressedFotoBase64
+      };
+
+      btnSubmit.disabled = true;
+      btnSubmit.textContent = "Sedang Mengirim...";
+      notifBox.classList.add("hidden");
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          notifBox.textContent = "Absensi berhasil terkirim! Terima kasih.";
+          notifBox.className = "p-3 rounded-lg text-sm text-center font-medium bg-green-100 text-green-800 block";
+          const currentTutor = document.getElementById("namaTutor").value;
+          document.getElementById("absenForm").reset();
+          document.getElementById("namaTutor").value = currentTutor;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          document.getElementById("fotoPreview").classList.add("hidden");
+          document.getElementById("fotoStatus").textContent = "";
+          document.getElementById("lokasiStatus").textContent = "Belum ada lokasi. Klik tombol di atas.";
+          document.getElementById("lokasiStatus").className = "text-xs text-slate-500 mt-2";
+          document.getElementById("latitude").value = "";
+          document.getElementById("longitude").value = "";
+          compressedFotoBase64 = "";
+          hasSigned = false;
+        } else {
+          throw new Error(result.message || "Terjadi kesalahan");
+        }
+      } catch (err) {
+        notifBox.textContent = "Gagal mengirim: " + err.message;
+        notifBox.className = "p-3 rounded-lg text-sm text-center font-medium bg-red-100 text-red-800 block";
+      } finally {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "Kirim Absensi";
+      }
+    });
+  </script>
+</body>
+</html>
