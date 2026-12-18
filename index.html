@@ -12,125 +12,198 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 min-h-screen py-6 px-4">
+<body class="bg-slate-100 min-h-screen pb-10">
 
   <!-- LAYAR LOGIN TUTOR -->
-  <div id="loginSection" class="max-w-sm mx-auto mt-16 bg-white rounded-2xl shadow-md overflow-hidden">
-    <div class="bg-blue-600 text-white p-5">
-      <h1 class="text-xl font-bold">Login Tutor Bimbel</h1>
-      <p class="text-sm text-blue-100 mt-1">Masuk dengan akun yang diberikan admin</p>
+  <div id="loginSection" class="max-w-sm mx-auto mt-12 px-4">
+    <div class="bg-white rounded-2xl shadow-md overflow-hidden">
+      <div class="bg-blue-600 text-white p-6 text-center">
+        <!-- LOGO BIMBEL (Login) -->
+        <img id="loginLogo" src="" alt="Logo Bimbel" class="w-16 h-16 mx-auto mb-3 rounded-full bg-white p-1 object-contain shadow">
+        <h1 id="loginBimbelName" class="text-xl font-bold">Nama Bimbel</h1>
+        <p class="text-xs text-blue-100 mt-1">Portal Absensi & Laporan Tutor</p>
+      </div>
+      <form id="loginForm" class="p-5 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
+          <input type="text" id="loginUser" required placeholder="Masukkan username"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input type="password" id="loginPass" required placeholder="Masukkan password"
+            class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+        <button type="submit" id="btnLoginSubmit"
+          class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400">
+          Masuk
+        </button>
+        <div id="loginNotif" class="hidden p-3 rounded-lg text-sm text-center font-medium bg-red-100 text-red-700"></div>
+      </form>
     </div>
-    <form id="loginForm" class="p-5 space-y-4">
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Username</label>
-        <input type="text" id="loginUser" required placeholder="Masukkan username"
-          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      </div>
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
-        <input type="password" id="loginPass" required placeholder="Masukkan password"
-          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      </div>
-      <button type="submit" id="btnLoginSubmit"
-        class="w-full bg-blue-600 text-white font-semibold py-2.5 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400">
-        Masuk
-      </button>
-      <div id="loginNotif" class="hidden p-3 rounded-lg text-sm text-center font-medium bg-red-100 text-red-700"></div>
-    </form>
   </div>
 
-  <!-- FORM ABSENSI (MUNCUL SETELAH LOGIN) -->
-  <div id="absenSection" class="hidden max-w-md mx-auto bg-white rounded-2xl shadow-md overflow-hidden">
-    <div class="bg-blue-600 text-white p-5 flex items-center justify-between">
-      <div>
-        <h1 class="text-xl font-bold">Absensi Tutor Bimbel</h1>
-        <p class="text-xs text-blue-100 mt-0.5">Login sebagai: <span id="displayTutor" class="font-semibold"></span></p>
+  <!-- APLIKASI UTAMA TUTOR (MUNCUL SETELAH LOGIN) -->
+  <div id="appSection" class="hidden max-w-md mx-auto">
+    <!-- Header Bimbel -->
+    <div class="bg-blue-600 text-white p-4 shadow-sm flex items-center justify-between sticky top-0 z-10">
+      <div class="flex items-center gap-3">
+        <img id="appLogo" src="" alt="Logo" class="w-10 h-10 rounded-full bg-white p-0.5 object-contain">
+        <div>
+          <h1 id="appBimbelName" class="text-base font-bold leading-tight">Nama Bimbel</h1>
+          <p class="text-xs text-blue-100">Tutor: <span id="displayTutor" class="font-semibold"></span></p>
+        </div>
       </div>
-      <button type="button" id="btnLogout" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg">
+      <button type="button" id="btnLogout" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg font-medium">
         Keluar
       </button>
     </div>
 
-    <form id="absenForm" class="p-5 space-y-4">
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Tutor</label>
-        <input type="text" id="namaTutor" readonly
-          class="w-full px-3 py-2 bg-slate-100 border border-slate-300 rounded-lg text-slate-600 cursor-not-allowed">
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
-        <input type="text" id="namaSiswa" required placeholder="Masukkan nama siswa"
-          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Mata Pelajaran</label>
-        <input type="text" id="mapel" required placeholder="Contoh: Matematika, Bahasa Inggris"
-          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Materi yang Diajarkan</label>
-        <textarea id="materi" rows="2" required placeholder="Ringkasan materi hari ini..."
-          class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Foto Bukti Mengajar</label>
-        <input type="file" id="fotoInput" accept="image/*" capture="environment" required
-          class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-        <img id="fotoPreview" class="hidden mt-3 w-full max-h-48 object-cover rounded-lg border border-slate-200" alt="Preview Foto">
-        <p id="fotoStatus" class="text-xs text-slate-500 mt-1"></p>
-      </div>
-
-      <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
-        <div class="flex items-center justify-between">
-          <span class="text-sm font-medium text-slate-700">Lokasi GPS Saat Ini</span>
-          <button type="button" id="btnLokasi"
-            class="text-xs bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-200">
-            Ambil Lokasi
-          </button>
-        </div>
-        <p id="lokasiStatus" class="text-xs text-slate-500 mt-2">Belum ada lokasi. Klik tombol di atas.</p>
-        <input type="hidden" id="latitude">
-        <input type="hidden" id="longitude">
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-1">
-          <label class="block text-sm font-medium text-slate-700">Tanda Tangan</label>
-          <button type="button" id="btnClearTtd" class="text-xs text-red-600 font-medium hover:underline">
-            Hapus Ulang
-          </button>
-        </div>
-        <div class="border-2 border-dashed border-slate-300 rounded-lg bg-white overflow-hidden">
-          <canvas id="signature-pad" class="w-full h-40 block"></canvas>
-        </div>
-      </div>
-
-      <button type="submit" id="btnSubmit"
-        class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400 disabled:cursor-not-allowed">
-        Kirim Absensi
+    <!-- Navigasi Tab: Form & Riwayat -->
+    <div class="flex bg-white border-b border-slate-200 sticky top-[72px] z-10">
+      <button type="button" id="tabBtnForm" class="flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600">
+        Form Input
       </button>
+      <button type="button" id="tabBtnRiwayat" class="flex-1 py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent">
+        Riwayat Saya
+      </button>
+    </div>
 
-      <div id="notifBox" class="hidden p-3 rounded-lg text-sm text-center font-medium"></div>
-    </form>
+    <!-- TAB 1: FORM INPUT ABSENSI -->
+    <div id="tabForm" class="p-4">
+      <div class="bg-white rounded-2xl shadow-md p-5">
+        <form id="absenForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Pertemuan Ke-</label>
+              <input type="number" id="pertemuanKe" min="1" required placeholder="Contoh: 1"
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal</label>
+              <input type="date" id="tanggal" required
+                class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Waktu Mengajar</label>
+            <input type="text" id="waktu" required placeholder="Contoh: 14:00 - 15:30 WIB"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Nama Siswa</label>
+            <input type="text" id="namaSiswa" required placeholder="Masukkan nama siswa"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Mata Pelajaran (Mapel)</label>
+            <input type="text" id="mapel" required placeholder="Contoh: Matematika"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Materi</label>
+            <input type="text" id="materi" required placeholder="Judul/pokok materi"
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Uraian Materi</label>
+            <textarea id="uraianMateri" rows="3" required placeholder="Jelaskan secara singkat materi & latihan yang dikerjakan..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Keterangan <span class="text-xs text-slate-400">(opsional)</span></label>
+            <textarea id="keterangan" rows="2" placeholder="Catatan perkembangan siswa, PR, dll..."
+              class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+          </div>
+
+          <!-- Foto Bukti Mengajar -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Foto Bukti Mengajar</label>
+            <input type="file" id="fotoInput" accept="image/*" capture="environment" required
+              class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            <img id="fotoPreview" class="hidden mt-3 w-full max-h-48 object-cover rounded-lg border border-slate-200" alt="Preview Foto">
+            <p id="fotoStatus" class="text-xs text-slate-500 mt-1"></p>
+          </div>
+
+          <!-- Lokasi GPS -->
+          <div class="bg-slate-50 p-3 rounded-lg border border-slate-200">
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-medium text-slate-700">Titik Lokasi (Maps)</span>
+              <button type="button" id="btnLokasi"
+                class="text-xs bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-lg hover:bg-blue-200">
+                Ambil Lokasi
+              </button>
+            </div>
+            <p id="lokasiStatus" class="text-xs text-slate-500 mt-2">Belum ada lokasi. Klik tombol di atas.</p>
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+          </div>
+
+          <!-- Tanda Tangan Siswa -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-sm font-medium text-slate-700">Tanda Tangan Siswa / Ortu</label>
+              <button type="button" id="btnClearTtd" class="text-xs text-red-600 font-medium hover:underline">
+                Hapus Ulang
+              </button>
+            </div>
+            <div class="border-2 border-dashed border-slate-300 rounded-lg bg-white overflow-hidden">
+              <canvas id="signature-pad" class="w-full h-40 block"></canvas>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSubmit"
+            class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition disabled:bg-slate-400">
+            Kirim Laporan
+          </button>
+
+          <div id="notifBox" class="hidden p-3 rounded-lg text-sm text-center font-medium"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 2: RIWAYAT UPLOAD TUTOR -->
+    <div id="tabRiwayat" class="hidden p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-slate-700">Riwayat Laporan Anda</h2>
+        <button type="button" id="btnRefreshRiwayat" class="text-xs bg-blue-100 text-blue-700 font-semibold px-3 py-1.5 rounded-lg">
+          Muat Ulang
+        </button>
+      </div>
+      <div id="riwayatContainer" class="space-y-3">
+        <p class="text-sm text-center text-slate-500 py-8">Klik "Muat Ulang" untuk melihat riwayat.</p>
+      </div>
+    </div>
   </div>
 
   <script>
     // =======================================================
-    // GANTI DENGAN URL APLIKASI WEB (/exec) ANDA DARI STEP 2
+    // PENGATURAN UTAMA (GANTI SESUAI BIMBEL ANDA)
     // =======================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCvB2mvKewtADb_JoKnsf2AYmE3dqLvxTMUx2VdwqOVmzdFICQxOzITxw8Ycxo2ArB/exec";
+    const NAMA_BIMBEL = "BIMBINGAN ALSYAZANI";
+    // Ganti dengan link logo atau taruh file "logo.png" di folder GitHub lalu tulis "./logo.png"
+    const LOGO_BIMBEL_URL = "./logo.jpeg";
 
-    const loginSection = document.getElementById("loginSection");
-    const absenSection = document.getElementById("absenSection");
-    const canvas = document.getElementById("signature-pad");
-    const ctx = canvas.getContext("2d");
+    // Terapkan Nama & Logo Bimbel
+    document.getElementById("loginBimbelName").textContent = NAMA_BIMBEL;
+    document.getElementById("appBimbelName").textContent = NAMA_BIMBEL;
+    document.getElementById("loginLogo").src = LOGO_BIMBEL_URL;
+    document.getElementById("appLogo").src = LOGO_BIMBEL_URL;
+
+    let currentTutorName = "";
+    let compressedFotoBase64 = "";
     let isDrawing = false;
     let hasSigned = false;
-    let compressedFotoBase64 = "";
+
+    const canvas = document.getElementById("signature-pad");
+    const ctx = canvas.getContext("2d");
 
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
@@ -142,7 +215,29 @@
       ctx.strokeStyle = "#0f172a";
     }
 
-    // --- LOGIKA LOGIN ---
+    // --- NAVIGASI TAB ---
+    const tabBtnForm = document.getElementById("tabBtnForm");
+    const tabBtnRiwayat = document.getElementById("tabBtnRiwayat");
+    const tabForm = document.getElementById("tabForm");
+    const tabRiwayat = document.getElementById("tabRiwayat");
+
+    tabBtnForm.addEventListener("click", () => {
+      tabForm.classList.remove("hidden");
+      tabRiwayat.classList.add("hidden");
+      tabBtnForm.className = "flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600";
+      tabBtnRiwayat.className = "flex-1 py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent";
+      setTimeout(resizeCanvas, 50);
+    });
+
+    tabBtnRiwayat.addEventListener("click", () => {
+      tabForm.classList.add("hidden");
+      tabRiwayat.classList.remove("hidden");
+      tabBtnRiwayat.className = "flex-1 py-3 text-sm font-semibold text-blue-600 border-b-2 border-blue-600";
+      tabBtnForm.className = "flex-1 py-3 text-sm font-semibold text-slate-500 border-b-2 border-transparent";
+      loadRiwayat();
+    });
+
+    // --- LOGIN ---
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btnLoginSubmit");
@@ -164,11 +259,11 @@
         const result = await res.json();
 
         if (result.status === "success") {
-          document.getElementById("namaTutor").value = result.namaLengkap;
-          document.getElementById("displayTutor").textContent = result.namaLengkap;
-          loginSection.classList.add("hidden");
-          absenSection.classList.remove("hidden");
-          setTimeout(resizeCanvas, 100); // Atur ukuran kanvas setelah halaman tampil
+          currentTutorName = result.namaLengkap;
+          document.getElementById("displayTutor").textContent = currentTutorName;
+          document.getElementById("loginSection").classList.add("hidden");
+          document.getElementById("appSection").classList.remove("hidden");
+          setTimeout(resizeCanvas, 100);
         } else {
           notif.textContent = result.message || "Username atau password salah.";
           notif.classList.remove("hidden");
@@ -183,11 +278,55 @@
     });
 
     document.getElementById("btnLogout").addEventListener("click", () => {
+      currentTutorName = "";
       document.getElementById("loginForm").reset();
       document.getElementById("absenForm").reset();
-      absenSection.classList.add("hidden");
-      loginSection.classList.remove("hidden");
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("loginSection").classList.remove("hidden");
     });
+
+    // --- MUAT RIWAYAT TUTOR ---
+    document.getElementById("btnRefreshRiwayat").addEventListener("click", loadRiwayat);
+
+    async function loadRiwayat() {
+      const container = document.getElementById("riwayatContainer");
+      container.innerHTML = `<p class="text-sm text-center text-slate-500 py-8">Memuat riwayat...</p>`;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?tutor=${encodeURIComponent(currentTutorName)}`);
+        const result = await res.json();
+
+        if (result.status !== "success" || !result.data.length) {
+          container.innerHTML = `<p class="text-sm text-center text-slate-500 py-8">Belum ada riwayat laporan yang Anda kirim.</p>`;
+          return;
+        }
+
+        container.innerHTML = result.data.map(row => `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 space-y-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded mb-1">
+                  Pertemuan ke-${row.pertemuanKe || "-"}
+                </span>
+                <h3 class="text-sm font-bold text-slate-800">${row.namaSiswa || "-"} (${row.mapel || "-"})</h3>
+              </div>
+              <span class="text-xs text-slate-500 text-right">${row.tanggal || "-"}<br>${row.waktu || ""}</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg">
+              <p><strong>Materi:</strong> ${row.materi || "-"}</p>
+              <p class="mt-1"><strong>Uraian:</strong> ${row.uraianMateri || "-"}</p>
+              ${row.keterangan ? `<p class="mt-1"><strong>Ket:</strong> ${row.keterangan}</p>` : ""}
+            </div>
+            <div class="flex gap-2 pt-1">
+              ${row.linkMaps ? `<a href="${row.linkMaps}" target="_blank" class="text-xs bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded">Maps</a>` : ""}
+              ${row.linkTtd ? `<a href="${row.linkTtd}" target="_blank" class="text-xs bg-blue-100 text-blue-700 font-semibold px-2.5 py-1 rounded">TTD</a>` : ""}
+              ${row.linkFoto ? `<a href="${row.linkFoto}" target="_blank" class="text-xs bg-amber-100 text-amber-700 font-semibold px-2.5 py-1 rounded">Foto</a>` : ""}
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        container.innerHTML = `<p class="text-sm text-center text-red-600 py-8">Gagal memuat riwayat: ${err.message}</p>`;
+      }
+    }
 
     // --- KANVAS TANDA TANGAN ---
     function getPos(e) {
@@ -277,14 +416,14 @@
           statusEl.className = "text-xs text-green-700 font-medium mt-2";
         },
         () => {
-          statusEl.textContent = "Gagal mengambil lokasi. Pastikan izin GPS aktif di HP.";
+          statusEl.textContent = "Gagal mengambil lokasi. Pastikan izin GPS aktif.";
           statusEl.className = "text-xs text-red-600 mt-2";
         },
         { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     });
 
-    // --- KIRIM ABSENSI ---
+    // --- KIRIM LAPORAN ---
     document.getElementById("absenForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const notifBox = document.getElementById("notifBox");
@@ -293,15 +432,20 @@
       const lng = document.getElementById("longitude").value;
 
       if (!lat || !lng) return alert("Mohon klik tombol 'Ambil Lokasi' terlebih dahulu.");
-      if (!hasSigned) return alert("Mohon isi tanda tangan terlebih dahulu.");
+      if (!hasSigned) return alert("Mohon isi tanda tangan siswa terlebih dahulu.");
       if (!compressedFotoBase64) return alert("Mohon ambil foto bukti mengajar terlebih dahulu.");
 
       const payload = {
         action: "absen",
-        namaTutor: document.getElementById("namaTutor").value.trim(),
+        namaTutor: currentTutorName,
+        pertemuanKe: document.getElementById("pertemuanKe").value.trim(),
+        tanggal: document.getElementById("tanggal").value,
+        waktu: document.getElementById("waktu").value.trim(),
         namaSiswa: document.getElementById("namaSiswa").value.trim(),
         mapel: document.getElementById("mapel").value.trim(),
         materi: document.getElementById("materi").value.trim(),
+        uraianMateri: document.getElementById("uraianMateri").value.trim(),
+        keterangan: document.getElementById("keterangan").value.trim(),
         latitude: lat,
         longitude: lng,
         ttdBase64: canvas.toDataURL("image/png"),
@@ -320,11 +464,9 @@
         const result = await res.json();
 
         if (result.status === "success") {
-          notifBox.textContent = "Absensi berhasil terkirim! Terima kasih.";
+          notifBox.textContent = "Laporan berhasil tersimpan! Cek di tab Riwayat Saya.";
           notifBox.className = "p-3 rounded-lg text-sm text-center font-medium bg-green-100 text-green-800 block";
-          const currentTutor = document.getElementById("namaTutor").value;
           document.getElementById("absenForm").reset();
-          document.getElementById("namaTutor").value = currentTutor;
           ctx.clearRect(0, 0, canvas.width, canvas.height);
           document.getElementById("fotoPreview").classList.add("hidden");
           document.getElementById("fotoStatus").textContent = "";
@@ -342,7 +484,7 @@
         notifBox.className = "p-3 rounded-lg text-sm text-center font-medium bg-red-100 text-red-800 block";
       } finally {
         btnSubmit.disabled = false;
-        btnSubmit.textContent = "Kirim Absensi";
+        btnSubmit.textContent = "Kirim Laporan";
       }
     });
   </script>

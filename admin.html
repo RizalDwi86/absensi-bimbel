@@ -8,28 +8,39 @@
 </head>
 <body class="bg-slate-100 min-h-screen p-4 md:p-8">
 
-  <!-- Layar Login PIN -->
-  <div id="loginBox" class="max-w-sm mx-auto mt-20 bg-white p-6 rounded-2xl shadow-md">
-    <h1 class="text-xl font-bold text-slate-800 mb-1">Akses Admin Bimbel</h1>
-    <p class="text-sm text-slate-500 mb-4">Masukkan PIN untuk melihat rekap absensi</p>
-    <input type="password" id="pinInput" placeholder="Masukkan PIN"
-      class="w-full px-3 py-2 border border-slate-300 rounded-lg mb-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-    <button id="btnLogin" class="w-full bg-slate-800 text-white font-semibold py-2.5 rounded-lg hover:bg-slate-900">
-      Masuk
-    </button>
-    <p id="loginError" class="text-xs text-red-600 mt-2 hidden">PIN salah, silakan coba lagi.</p>
+  <!-- LAYAR LOGIN PIN ADMIN -->
+  <div id="loginBox" class="max-w-sm mx-auto mt-16 bg-white rounded-2xl shadow-md overflow-hidden">
+    <div class="bg-slate-800 text-white p-6 text-center">
+      <img id="loginLogo" src="" alt="Logo Bimbel" class="w-16 h-16 mx-auto mb-3 rounded-full bg-white p-1 object-contain shadow">
+      <h1 id="loginBimbelName" class="text-xl font-bold">Nama Bimbel</h1>
+      <p class="text-xs text-slate-300 mt-1">Dashboard Rekap Khusus Admin</p>
+    </div>
+    <div class="p-6">
+      <input type="password" id="pinInput" placeholder="Masukkan PIN Admin"
+        class="w-full px-3 py-2 border border-slate-300 rounded-lg mb-3 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      <button id="btnLogin" class="w-full bg-slate-800 text-white font-semibold py-2.5 rounded-lg hover:bg-slate-900">
+        Masuk Dashboard
+      </button>
+      <p id="loginError" class="text-xs text-red-600 mt-2 text-center hidden">PIN salah, silakan coba lagi.</p>
+    </div>
   </div>
 
-  <!-- Halaman Dashboard Admin -->
-  <div id="dashboard" class="hidden max-w-6xl mx-auto">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-      <div>
-        <h1 class="text-2xl font-bold text-slate-800">Rekap Absensi Tutor</h1>
-        <p class="text-sm text-slate-500">Data tersinkron langsung dari Google Sheets</p>
+  <!-- DASHBOARD ADMIN -->
+  <div id="dashboard" class="hidden max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-sm p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img id="dashLogo" src="" alt="Logo" class="w-12 h-12 rounded-full bg-slate-100 p-1 object-contain border border-slate-200">
+        <div>
+          <h1 id="dashBimbelName" class="text-xl font-bold text-slate-800">Nama Bimbel</h1>
+          <p class="text-xs text-slate-500">Rekap Laporan Mengajar Tutor</p>
+        </div>
       </div>
-      <div class="flex gap-2">
+      <div class="flex flex-wrap gap-2">
+        <input type="text" id="searchTutor" placeholder="Cari nama tutor / siswa..."
+          class="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
         <button id="btnRefresh" class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-blue-700">
-          Muat Ulang Data
+          Muat Ulang
         </button>
         <button id="btnLogout" class="bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2 rounded-lg hover:bg-slate-300">
           Keluar
@@ -37,23 +48,25 @@
       </div>
     </div>
 
+    <!-- Tabel Rekap -->
     <div class="bg-white rounded-2xl shadow-md overflow-hidden">
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
             <tr class="bg-slate-800 text-white">
-              <th class="p-3 whitespace-nowrap">Tanggal</th>
-              <th class="p-3 whitespace-nowrap">Jam Upload</th>
-              <th class="p-3 whitespace-nowrap">Nama Tutor</th>
-              <th class="p-3 whitespace-nowrap">Nama Siswa</th>
-              <th class="p-3 whitespace-nowrap">Mapel</th>
-              <th class="p-3 min-w-[180px]">Materi</th>
-              <th class="p-3 whitespace-nowrap">Bukti & Lokasi</th>
+              <th class="p-3 whitespace-nowrap">Dikirim Oleh (Tutor)</th>
+              <th class="p-3 whitespace-nowrap">Waktu Upload</th>
+              <th class="p-3 whitespace-nowrap">Pertemuan</th>
+              <th class="p-3 whitespace-nowrap">Tgl & Waktu Sesi</th>
+              <th class="p-3 whitespace-nowrap">Siswa & Mapel</th>
+              <th class="p-3 min-w-[200px]">Materi & Uraian</th>
+              <th class="p-3 min-w-[140px]">Keterangan</th>
+              <th class="p-3 whitespace-nowrap">Bukti</th>
             </tr>
           </thead>
           <tbody id="tableBody" class="divide-y divide-slate-200">
             <tr>
-              <td colspan="7" class="p-6 text-center text-slate-500">Klik "Muat Ulang Data" atau tunggu sebentar...</td>
+              <td colspan="8" class="p-6 text-center text-slate-500">Memuat data...</td>
             </tr>
           </tbody>
         </table>
@@ -63,18 +76,25 @@
 
   <script>
     // =======================================================
-    // GANTI DENGAN URL APLIKASI WEB (/exec) & PIN PILIHAN ANDA
+    // PENGATURAN UTAMA (SAMAKAN DENGAN index.html)
     // =======================================================
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyCvB2mvKewtADb_JoKnsf2AYmE3dqLvxTMUx2VdwqOVmzdFICQxOzITxw8Ycxo2ArB/exec";
     const ADMIN_PIN = "123456";
+    const NAMA_BIMBEL = "BIMBINGAN ALSYAZANI";
+    const LOGO_BIMBEL_URL = "./logo.jpeg";
 
+    document.getElementById("loginBimbelName").textContent = NAMA_BIMBEL;
+    document.getElementById("dashBimbelName").textContent = NAMA_BIMBEL;
+    document.getElementById("loginLogo").src = LOGO_BIMBEL_URL;
+    document.getElementById("dashLogo").src = LOGO_BIMBEL_URL;
+
+    let allData = [];
     const loginBox = document.getElementById("loginBox");
     const dashboard = document.getElementById("dashboard");
     const tableBody = document.getElementById("tableBody");
 
     document.getElementById("btnLogin").addEventListener("click", () => {
-      const pin = document.getElementById("pinInput").value;
-      if (pin === ADMIN_PIN) {
+      if (document.getElementById("pinInput").value === ADMIN_PIN) {
         loginBox.classList.add("hidden");
         dashboard.classList.remove("hidden");
         loadData();
@@ -91,35 +111,67 @@
 
     document.getElementById("btnRefresh").addEventListener("click", loadData);
 
+    document.getElementById("searchTutor").addEventListener("input", (e) => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = allData.filter(row =>
+        String(row.namaTutor || "").toLowerCase().includes(keyword) ||
+        String(row.namaSiswa || "").toLowerCase().includes(keyword)
+      );
+      renderTable(filtered);
+    });
+
     async function loadData() {
-      tableBody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">Memuat data dari spreadsheet...</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500">Memuat data dari Google Sheets...</td></tr>`;
       try {
         const res = await fetch(SCRIPT_URL);
         const result = await res.json();
 
         if (result.status !== "success" || !result.data.length) {
-          tableBody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-500">Belum ada data absensi masuk.</td></tr>`;
+          allData = [];
+          tableBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500">Belum ada laporan masuk.</td></tr>`;
           return;
         }
-
-        tableBody.innerHTML = result.data.map(row => `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3 whitespace-nowrap">${row.tanggal || "-"}</td>
-            <td class="p-3 whitespace-nowrap font-mono">${row.jamUpload || "-"}</td>
-            <td class="p-3 whitespace-nowrap font-medium text-slate-800">${row.namaTutor || "-"}</td>
-            <td class="p-3 whitespace-nowrap">${row.namaSiswa || "-"}</td>
-            <td class="p-3 whitespace-nowrap">${row.mapel || "-"}</td>
-            <td class="p-3 text-slate-600">${row.materi || "-"}</td>
-            <td class="p-3 whitespace-nowrap space-x-1">
-              ${row.linkMaps ? `<a href="${row.linkMaps}" target="_blank" class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-green-200">Maps</a>` : ""}
-              ${row.linkTtd ? `<a href="${row.linkTtd}" target="_blank" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-blue-200">TTD</a>` : ""}
-              ${row.linkFoto ? `<a href="${row.linkFoto}" target="_blank" class="inline-block bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-amber-200">Foto</a>` : ""}
-            </td>
-          </tr>
-        `).join("");
+        allData = result.data;
+        renderTable(allData);
       } catch (err) {
-        tableBody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-red-600">Gagal memuat data: ${err.message}</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-red-600">Gagal memuat data: ${err.message}</td></tr>`;
       }
+    }
+
+    function renderTable(rows) {
+      if (!rows.length) {
+        tableBody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500">Data tidak ditemukan.</td></tr>`;
+        return;
+      }
+      tableBody.innerHTML = rows.map(row => `
+        <tr class="hover:bg-slate-50 align-top">
+          <td class="p-3 whitespace-nowrap">
+            <span class="inline-block bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-lg text-xs">
+              ${row.namaTutor || "-"}
+            </span>
+          </td>
+          <td class="p-3 whitespace-nowrap text-xs font-mono text-slate-500">${row.waktuServer || "-"}</td>
+          <td class="p-3 whitespace-nowrap font-semibold text-slate-700">Ke-${row.pertemuanKe || "-"}</td>
+          <td class="p-3 whitespace-nowrap text-xs">
+            <div class="font-semibold text-slate-800">${row.tanggal || "-"}</div>
+            <div class="text-slate-500">${row.waktu || "-"}</div>
+          </td>
+          <td class="p-3 whitespace-nowrap">
+            <div class="font-semibold text-slate-800">${row.namaSiswa || "-"}</div>
+            <div class="text-xs text-slate-500">${row.mapel || "-"}</div>
+          </td>
+          <td class="p-3 text-xs text-slate-700">
+            <div class="font-semibold text-slate-900">${row.materi || "-"}</div>
+            <div class="text-slate-600 mt-0.5">${row.uraianMateri || "-"}</div>
+          </td>
+          <td class="p-3 text-xs text-slate-600">${row.keterangan || "-"}</td>
+          <td class="p-3 whitespace-nowrap space-x-1">
+            ${row.linkMaps ? `<a href="${row.linkMaps}" target="_blank" class="inline-block bg-green-100 text-green-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-green-200">Maps</a>` : ""}
+            ${row.linkTtd ? `<a href="${row.linkTtd}" target="_blank" class="inline-block bg-blue-100 text-blue-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-blue-200">TTD</a>` : ""}
+            ${row.linkFoto ? `<a href="${row.linkFoto}" target="_blank" class="inline-block bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded hover:bg-amber-200">Foto</a>` : ""}
+          </td>
+        </tr>
+      `).join("");
     }
   </script>
 </body>
